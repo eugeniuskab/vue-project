@@ -80,7 +80,7 @@ export const useServerStore = defineStore('servers', {
     warningCount: (state) => state.servers.filter((s) => s.status === 'warning').length,
     offlineCount: (state) => state.servers.filter((s) => s.status === 'offline').length,
     
-    // Средняя нагрузка по активным нодам
+    // Priemerné zaťaženie aktívnych uzlov
     averageCpu: (state) => {
       const active = state.servers.filter((s) => s.status !== 'offline')
       if (active.length === 0) return 0
@@ -94,7 +94,7 @@ export const useServerStore = defineStore('servers', {
   },
 
   actions: {
-    // Инициализация данных из localStorage или значения по умолчанию
+    // Inicializácia dát z localStorage alebo predvolené hodnoty
     initStore() {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved) {
@@ -114,7 +114,7 @@ export const useServerStore = defineStore('servers', {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.servers))
     },
 
-    // Добавление нового сервера
+    // Pridanie nového servera
     addServer(newServer: Omit<ServerNode, 'id' | 'uptime'>) {
       const server: ServerNode = {
         ...newServer,
@@ -125,13 +125,13 @@ export const useServerStore = defineStore('servers', {
       this.saveToStorage()
     },
 
-    // Удаление сервера
+    // Odstránenie servera
     deleteServer(id: string) {
       this.servers = this.servers.filter((s) => s.id !== id)
       this.saveToStorage()
     },
 
-    // Перезагрузка ноды (симуляция временного отключения)
+    // Reštartovanie uzla (simulácia dočasnej nedostupnosti)
     rebootServer(id: string) {
       const target = this.servers.find((s) => s.id === id)
       if (!target) return
@@ -145,7 +145,7 @@ export const useServerStore = defineStore('servers', {
       }, 3000)
     },
 
-    // Переключение статуса Offline/Online
+    // Prepnutie stavu Offline/Online
     toggleServerPower(id: string) {
       const target = this.servers.find((s) => s.id === id)
       if (!target) return
@@ -162,7 +162,7 @@ export const useServerStore = defineStore('servers', {
       this.saveToStorage()
     },
 
-    // Симуляция динамических метрик для живого дашборда
+    // Simulácia dynamických metrík pre živý dashboard
     startMetricsSimulation() {
       if (this.simulationInterval) return
 

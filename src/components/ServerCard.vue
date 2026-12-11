@@ -3,12 +3,10 @@ import type { ServerNode } from '@/types/server'
 import StatusBadge from './StatusBadge.vue'
 import MetricBar from './MetricBar.vue'
 
-// Получаем объект сервера от родителя (props)
 defineProps<{
   server: ServerNode
 }>()
 
-// Объявляем события, которые карточка может отправить родителю (emit)
 const emit = defineEmits<{
   (e: 'reboot', id: string): void
   (e: 'toggle-power', id: string): void

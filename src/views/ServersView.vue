@@ -7,18 +7,18 @@ import AppModal from '@/components/AppModal.vue'
 
 const serverStore = useServerStore()
 
-// Состояние фильтров
+// Stav filtrov
 const searchQuery = ref('')
 const statusFilter = ref<'all' | ServerStatus>('all')
 
-// Состояние модального окна и формы нового сервера
+// Stav modálneho okna a formulára pre nový server
 const isModalOpen = ref(false)
 const newName = ref('')
 const newIp = ref('')
 const newLocation = ref('Bratislava DC')
 const newDiskUsage = ref(20)
 
-// Фильтрация списка через computed
+// Filtrovanie zoznamu pomocou computed
 const filteredServers = computed(() => {
   return serverStore.servers.filter((server) => {
     const matchesSearch =
@@ -45,7 +45,7 @@ function handleAddServer() {
     diskUsage: Number(newDiskUsage.value) || 10
   })
 
-  // Сброс полей формы и закрытие модалки
+  // Resetovanie polí formulára a zatvorenie modálneho okna
   newName.value = ''
   newIp.value = ''
   newLocation.value = 'Bratislava DC'
@@ -64,7 +64,6 @@ function handleAddServer() {
       <button class="btn-primary" @click="isModalOpen = true">+ Add Server</button>
     </div>
 
-    <!-- Панель поиска и фильтрации -->
     <div class="controls-bar">
       <input
         v-model="searchQuery"
@@ -80,7 +79,6 @@ function handleAddServer() {
       </select>
     </div>
 
-    <!-- Таблица серверов -->
     <div class="table-wrapper">
       <table v-if="filteredServers.length > 0" class="servers-table">
         <thead>
@@ -128,7 +126,6 @@ function handleAddServer() {
       </div>
     </div>
 
-    <!-- Модальное окно добавления сервера -->
     <AppModal
       :is-open="isModalOpen"
       title="Provision New Server"

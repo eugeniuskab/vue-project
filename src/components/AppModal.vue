@@ -17,7 +17,6 @@ const emit = defineEmits<{
         <button class="close-btn" aria-label="Close" @click="emit('close')">✕</button>
       </div>
       <div class="modal-body">
-        <!-- Слот для подстановки любого контента (форм, подтверждений и т.д.) -->
         <slot />
       </div>
     </div>
