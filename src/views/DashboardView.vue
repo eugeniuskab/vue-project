@@ -12,7 +12,6 @@ const serverStore = useServerStore()
       <p class="subtitle">Real-time status and resource utilization across all nodes</p>
     </div>
 
-    <!-- Сводная статистика (KPI карточки) -->
     <div class="stats-grid">
       <div class="stat-box">
         <span class="stat-label">Total Nodes</span>
@@ -32,7 +31,6 @@ const serverStore = useServerStore()
       </div>
     </div>
 
-    <!-- Сетка серверов -->
     <h3 class="section-title">Active Nodes</h3>
     <div class="servers-grid">
       <ServerCard
